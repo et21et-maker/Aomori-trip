@@ -143,6 +143,18 @@
     font-size:10px; color:#6E8CA3; font-weight:600;
     letter-spacing:.02em; background:#E4EEF5;
   }
+  .snow-btn{
+    position:absolute; top:16px; right:16px; z-index:3;
+    display:inline-flex; align-items:center; gap:4px;
+    font-size:12px; font-weight:700; letter-spacing:.02em; text-decoration:none;
+    color:#fff; padding:6px 12px; border-radius:999px;
+    background:rgba(255,255,255,.14); border:1px solid rgba(191,220,234,.55);
+    -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px);
+    box-shadow:0 2px 8px rgba(0,0,0,.25); white-space:nowrap;
+    transition:background .15s ease, transform .15s ease;
+  }
+  .snow-btn:hover{ background:rgba(255,255,255,.26); }
+  .snow-btn:active{ transform:scale(.96); }
   .eyebrow{
     font-size:11px; letter-spacing:.24em; text-transform:uppercase;
     color:var(--frost); font-weight:600; margin:0 0 10px;
@@ -164,8 +176,11 @@
     position:relative;
   }
   .hero .dates b{color:var(--paper); font-weight:600;}
+  .dates-range, .dates-len{ white-space:nowrap; }
+  .dates-len{ margin-left:6px; }
+  @media (max-width:400px){ .hero .dates{ font-size:13px; } }
 
-  /* lantern garland (signature element / day nav) */
+  /* apple branch (signature element / day nav) */
   .garland{
     position:relative;
     display:flex;
@@ -174,47 +189,64 @@
     padding:6px 2px 0;
     gap:4px;
   }
+  /* the branch */
   .garland::before{
     content:"";
     position:absolute;
-    top:14px; left:0; right:0; height:1px;
-    background:linear-gradient(90deg, transparent, rgba(228,163,57,.55), transparent);
+    top:13px; left:-2px; right:-2px; height:4px;
+    border-radius:4px;
+    background:linear-gradient(180deg,#8a5e38,#5e3d22);
+    box-shadow:0 1px 2px rgba(0,0,0,.25);
+  }
+  /* a little side twig at the left end */
+  .garland::after{
+    content:"";
+    position:absolute;
+    top:14px; left:8px; width:14px; height:3px;
+    border-radius:3px;
+    background:#6d4a2b;
+    transform:rotate(-38deg); transform-origin:left center;
   }
   .lantern-btn{
     background:none; border:none; padding:0; cursor:pointer;
     display:flex; flex-direction:column; align-items:center;
-    gap:6px; flex:1; min-width:0;
+    gap:0; flex:1; min-width:0;
     color:inherit; font-family:inherit;
+    position:relative; z-index:1;
   }
-  .lantern-thread{width:1px; height:12px; background:rgba(228,163,57,.5);}
+  /* short brown stalk hanging from the branch (the apple's own stem continues it) */
+  .lantern-thread{width:2px; height:10px; margin-top:7px; background:#6d4a2b;}
   .lantern{
     width:34px; height:42px;
-    border-radius:50% 50% 46% 46% / 58% 58% 42% 42%;
-    background:linear-gradient(180deg, #6b512a, #4a3a22);
     position:relative;
-    box-shadow: inset 0 -4px 6px rgba(0,0,0,.35);
-    transition:transform .25s ease, box-shadow .25s ease, background .25s ease;
+    margin:0 0 6px;
+    transition:transform .25s ease, filter .25s ease;
+    transform-origin:50% 0;
   }
-  .lantern::before, .lantern::after{
-    content:""; position:absolute; left:50%; transform:translateX(-50%);
-    width:26px; height:4px; background:#2c2013; border-radius:2px;
-  }
-  .lantern::before{ top:-2px; }
-  .lantern::after{ bottom:-2px; }
+  .apple-svg{ width:100%; height:100%; display:block; overflow:visible; }
+  .apple-body{ fill:url(#appleWine); transition:fill .25s ease; }
+  .apple-shine{ fill:rgba(255,255,255,.14); }
+  .apple-stem{ stroke:#6d4a2b; }
+  .apple-leaf{ fill:#4d6b3a; transition:fill .25s ease; }
+  .apple-vein{ stroke:rgba(0,0,0,.25); }
+  .lantern-btn:hover .lantern{ transform:rotate(-4deg); }
   .lantern-btn.active .lantern{
-    background:radial-gradient(circle at 50% 40%, #ffd98a, var(--amber) 55%, var(--amber-deep) 100%);
-    box-shadow:0 0 18px 4px rgba(228,163,57,.75), inset 0 -4px 8px rgba(120,70,10,.35);
-    transform:translateY(-3px);
+    transform:translateY(-1px);
+    filter:drop-shadow(0 0 7px rgba(255,70,55,.85)) drop-shadow(0 0 14px rgba(255,60,50,.5));
   }
+  .lantern-btn.active .apple-body{ fill:url(#appleRed); }
+  .lantern-btn.active .apple-shine{ fill:rgba(255,255,255,.5); }
+  .lantern-btn.active .apple-leaf{ fill:#6fae48; }
   .lantern-num{
-    font-size:12px; font-weight:600; color:#1a1207;
-    position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+    font-size:12px; font-weight:600; color:#e7b9be;
+    position:absolute; top:58%; left:50%; transform:translate(-50%,-50%);
+    text-shadow:0 1px 1px rgba(0,0,0,.35);
   }
-  .lantern-btn.active .lantern-num{color:#3a2405;}
+  .lantern-btn.active .lantern-num{color:#fff; text-shadow:0 1px 2px rgba(120,0,10,.6);}
   .lantern-label{
     font-size:10px; color:var(--ink-45); white-space:nowrap;
   }
-  .lantern-btn.active .lantern-label{ color:var(--amber); font-weight:600; }
+  .lantern-btn.active .lantern-label{ color:#e0392f; font-weight:700; }
 
   /* ---------- TOP NAV (sticky title + tabs) ---------- */
   .tabbar-wrap{
@@ -296,8 +328,10 @@
   .stop-title{ font-size:15px; font-weight:700; margin:0 0 3px; }
   .stop-note{ font-size:12.5px; color:var(--ink-70); line-height:1.55; margin:4px 0 0; }
   .stop-map{
-    display:inline-flex; align-items:center; gap:4px; margin-top:8px;
-    font-size:12px; font-weight:600; color:var(--teal); text-decoration:none;
+    display:inline-flex; align-items:center; gap:5px; margin-top:8px;
+    min-height:34px; padding:0 14px; border-radius:999px;
+    background:rgba(78,140,147,.13);
+    font-size:13px; font-weight:700; color:#3f7377; text-decoration:none;
   }
   .stop-map:hover{ text-decoration:underline; }
   .tag{
@@ -327,7 +361,8 @@
   .plan-b-time{ font-size:12px; font-weight:700; color:var(--ink-45); min-width:44px; flex-shrink:0; }
   .plan-b-title{ font-size:14px; font-weight:700; margin:0; }
   .plan-b-note{ font-size:12px; color:var(--ink-70); margin:2px 0 0; line-height:1.5; }
-  .plan-b-card .stop-map{ margin-top:4px; }
+  .plan-b-card .stop-map{ margin-top:6px; }
+  .pill-row .pill{ display:inline-flex; align-items:center; min-height:34px; padding:0 14px; font-size:12px; }
 
   /* generic section styles */
   .section-title{
@@ -376,7 +411,7 @@
   .list-card .desc{ font-size:12px; color:var(--ink-70); line-height:1.5; }
   .list-card .hours{ font-size:11px; color:var(--ink-45); margin-top:4px; }
   .list-card a.map-ico{
-    flex-shrink:0; width:30px; height:30px; border-radius:50%;
+    flex-shrink:0; width:38px; height:38px; border-radius:50%;
     background:var(--paper-dim); display:flex; align-items:center; justify-content:center;
     text-decoration:none; color:var(--ink-70);
   }
@@ -393,7 +428,7 @@
     padding:16px; margin-bottom:12px;
   }
   .flight-card-head{
-    display:grid; grid-template-columns:auto 1fr 1fr; gap:8px 12px;
+    display:grid; grid-template-columns:auto 1fr auto; gap:8px 12px;
     align-items:center; margin-bottom:14px;
   }
   .flight-badge{
@@ -424,7 +459,7 @@
   .timetable-img{ display:block; width:100%; height:auto; border-top:1px solid var(--paper-dim); }
   .lightbox{
     position:fixed; inset:0; z-index:200; display:none;
-    background:rgba(8,14,26,.96); flex-direction:column;
+    background:#080e1a; flex-direction:column;
   }
   .lightbox.open{ display:flex; }
   .lightbox-bar{
@@ -456,19 +491,40 @@
 
   @media (max-width:380px){
     .hero h1{ font-size:28px; }
-    .lantern{ width:28px; height:36px; }
+  }
+  /* phones: slimmer sticky header (tabs + day switcher) so more of the itinerary stays visible */
+  @media (max-width:480px){
+    .tabbar{ padding:8px 12px 4px; }
+    .tabbar-wrap .garland{ padding:0 12px 6px; }
+    .tabbar-wrap .garland::before{ top:9px; height:3px; }
+    .tabbar-wrap .garland::after{ top:10px; left:14px; width:11px; }
+    .tabbar-wrap .lantern-thread{ height:8px; margin-top:9px; }
+    .tabbar-wrap .lantern{ width:27px; height:33px; margin:0 0 3px; }
+    .tabbar-wrap .lantern-num{ font-size:11px; }
+    .tabbar-wrap .lantern-label{ font-size:9.5px; }
   }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id="appleRed" cx="38%" cy="35%" r="75%">
+      <stop offset="0%" stop-color="#ff8a78"/><stop offset="45%" stop-color="#ff3b30"/><stop offset="100%" stop-color="#c4121c"/>
+    </radialGradient>
+    <radialGradient id="appleWine" cx="38%" cy="35%" r="75%">
+      <stop offset="0%" stop-color="#8a2a3c"/><stop offset="55%" stop-color="#5c1626"/><stop offset="100%" stop-color="#3b0c17"/>
+    </radialGradient>
+  </defs>
+</svg>
 <div class="app" id="app">
 
   <div class="snow-layer" id="snowLayer"></div>
 
   <div class="hero">
+    <a class="snow-btn" href="https://kokoto.pages.dev/?layer=snow&amp;s=%E9%9D%92%E6%A3%AE" target="_blank" rel="noopener" aria-label="開啟即時雪況">❄️ 即時雪況</a>
     <p class="eyebrow">AOMORI WINTER JOURNEY</p>
     <h1>青森之旅</h1>
-    <p class="dates"><b>2026/12/10（四）</b> — <b>2026/12/15（二）</b>　六天五夜</p>
+    <p class="dates"><span class="dates-range"><b>2026/12/10（四）</b> — <b>2026/12/15（二）</b></span> <span class="dates-len">六天五夜</span></p>
 
     <div class="trip-map" id="tripMap">
       <div class="map-stage">
@@ -825,12 +881,20 @@ function renderMapPins(){
   }).join('');
 }
 
+const APPLE_SVG = `<svg class="apple-svg" viewBox="0 0 40 46" aria-hidden="true">
+  <path class="apple-stem" d="M20 13 C20 8 20.5 4 21 1" fill="none" stroke-width="2.4" stroke-linecap="round"/>
+  <path class="apple-leaf" d="M22.5 5.5 C25 0.5 32 0.5 35 3 C32 8 26 9 22.5 5.5 Z"/>
+  <path class="apple-vein" d="M23.5 5.2 C27 3.8 30.5 3.4 33 3.3" fill="none" stroke-width=".7" stroke-linecap="round"/>
+  <path class="apple-body" d="M20 12.5 C15 8 6 10 5 20 C4 31 12 43 18 43 C19.5 43 20 42 20 42 C20 42 20.5 43 22 43 C28 43 36 31 35 20 C34 10 25 8 20 12.5 Z"/>
+  <ellipse class="apple-shine" cx="12.5" cy="19" rx="2.6" ry="5" transform="rotate(18 12.5 19)"/>
+</svg>`;
+
 function renderGarland(activeDay){
   const el = document.getElementById('garland');
   el.innerHTML = days.map(d => `
     <button class="lantern-btn ${d.day===activeDay?'active':''}" data-day="${d.day}">
       <div class="lantern-thread"></div>
-      <div class="lantern"><span class="lantern-num">${d.day}</span></div>
+      <div class="lantern">${APPLE_SVG}<span class="lantern-num">${d.day}</span></div>
       <div class="lantern-label">${d.date.split('（')[0]}</div>
     </button>
   `).join('');
